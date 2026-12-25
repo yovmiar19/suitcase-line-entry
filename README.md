@@ -14,8 +14,9 @@ being left unopened by the door for a week.
 ## How it works
 
 `main.py` writes that single line (109 characters, UTF-8, no trailing
-newline) to `/output/entry.txt`, asserting it stays within the required
-1–160 character limit.
+newline) to `/output/entry.txt`. Before writing, `validate_line()`
+asserts the bounty contract: 1–160 characters, a single line with no
+leading/trailing whitespace, and plain ASCII so characters equal bytes.
 
 ```bash
 python3 main.py
